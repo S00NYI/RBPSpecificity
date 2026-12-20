@@ -171,9 +171,7 @@ https://github.com/S00NYI/BITS_Specificity (uses an earlier version, RBPSpecific
 
 If you use RBPSpecificity in your research, please cite:
 
-> Yi S, Singh SS, Ye X, Krishna R, Kothwela V, Jankowsky E, Luna JM. (2026).
-> *Inherent specificity and variation sensitivity as quantitative metrics for RNA binding proteins.*
-> Genome Biology. https://doi.org/10.1186/s13059-026-04352-z
+> Yi, S., Singh, S.S., Ye, X. et al. Inherent specificity and variation sensitivity as quantitative metrics for RNA binding proteins. Genome Biol (2026). https://doi.org/10.1186/s13059-026-04352-z
 
 \* The results in this manuscript were made with RBPSpecificity 0.99.0. Later versions renamed the main functions (now `returnSpecificity()` and `returnSensitivity()`), but give the same results.
 

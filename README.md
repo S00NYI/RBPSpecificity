@@ -21,12 +21,23 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 BiocManager::install("RBPSpecificity")
 ```
 
-## Planned Updates (see [devel branch](https://github.com/S00NYI/RBPSpecificity/tree/devel))
+### From GitHub
 
-- Support for any genome with a BSgenome package: pass a `BSgenome` object, or the name of any installed BSgenome build or package, to `motifEnrichment()`
-- Choice of chromosomes to analyze (`"standard"`, `"all"`, or a list of chromosome names)
-- Automatic matching of chromosome naming styles (e.g. `"1"` to `"chr1"`)
-- A summary table of how many peaks each filtering step removed
+```r
+if (!requireNamespace("pak", quietly = TRUE))
+    install.packages("pak")
+
+pak::pak("S00NYI/RBPSpecificity")
+```
+
+## Updates
+
+New in version 1.1.1. These changes are in Bioconductor devel and will be in the next Bioconductor release (3.25). Bioconductor 3.24 has version 1.0.0.
+
+- **Any genome with a BSgenome package**: `motifEnrichment()` accepts a `BSgenome` object, or the name of any installed BSgenome build (e.g. `"danRer11"`) or package (e.g. `"BSgenome.Drerio.UCSC.danRer11"`). The human and mouse shortcuts (`"hg38"`, `"mm39"`, ...) still work.
+- **Chromosome selection**: new `chromosomes` argument: `"standard"` (default), `"all"` (also keep scaffolds and unplaced contigs), or a vector of names such as `c("chr1", "chrX")`.
+- **Chromosome name matching**: peak chromosome names are matched to the genome's naming style (e.g. Ensembl `"1"`/`"MT"` to UCSC `"chr1"`/`"chrM"`), so these peaks are no longer dropped.
+- **Peak filtering summary**: a table of how many peaks each filtering step removed is printed and stored in `attr(result, "filter_summary")`.
 
 ## Quick Start
 
@@ -56,6 +67,9 @@ plotSensitivity(enrichment)
 - **Specificity** - Quantify binding specificity from enrichment distributions
 - **Sensitivity** - Measure sensitivity to single nucleotide changes
 - **De novo enrichment** - Calculate k-mer enrichment directly from CLIP peaks
+- **Any genome with a BSgenome package** - Pass a `BSgenome` object or an installed build name (`species_or_build`)
+- **Chromosome selection** (`chromosomes`) - Standard chromosomes, all chromosomes, or a list of names, with automatic matching of naming styles
+- **Peak filtering summary** - Peaks removed at each step, stored in `attr(result, "filter_summary")`
 - **Visualization** - Distribution plots and sensitivity profiles
 
 ## Available Functions
@@ -63,7 +77,7 @@ plotSensitivity(enrichment)
 ### `motifEnrichment`
 Main workflow function to calculate K-mer enrichment.
 - **coordinates**: data frame or GRanges containing genomic coordinates.
-- **species_or_build**: text string for genome build (e.g. "hg38").
+- **species_or_build**: a BSgenome object, or the name of an installed genome: a shortcut ("hg19", "hg38", "mm9", "mm10", "mm39"), a BSgenome build (e.g. "danRer11"), or a BSgenome package name (e.g. "BSgenome.Drerio.UCSC.danRer11").
 - **K**: integer K-mer length (e.g. 5).
 - **extension**: numeric vector `c(five_prime, three_prime)` indicating shifting of 5' and 3' ends. Positive extends, negative trims (default: `c(0,0)`).
 - **method**: enrichment model: "anr" (default, any number of repetitions, conditional Binomial test) or "zoops" (zero-or-one occurrence per sequence, Hypergeometric test).
@@ -72,6 +86,7 @@ Main workflow function to calculate K-mer enrichment.
 - **bkg_max_dist**: max shift distance for background (default: 1000).
 - **scramble_bkg**: logical, scramble background sequences to control for nucleotide composition (default: FALSE).
 - **nucleic_acid_type**: "DNA" or "RNA" (default: "DNA").
+- **chromosomes**: "standard" (default), "all" (also keep scaffolds and unplaced contigs), or a vector of chromosome names, e.g. `c("chr1", "chrX")`. Peak chromosome names are matched to the genome's naming style (e.g. "1" to "chr1"), and a table of how many peaks each filtering step removed is printed and stored in `attr(result, "filter_summary")`.
 
 ### `returnSpecificity`
 Calculate Specificity.
@@ -140,9 +155,10 @@ See the [package vignette](vignettes/RBPSpecificity.Rmd) for detailed examples c
 2. De novo enrichment from CLIP peaks
 3. Multi-RBP comparison
 4. Visualization options
+5. Other genomes and chromosome selection
 
 For detailed usage, see **Figure_Scripts** folder in:
-https://github.com/S00NYI/BITS_Specificity
+https://github.com/S00NYI/BITS_Specificity (uses an earlier version, RBPSpecificity 0.99.0)
 
 ## Related Packages
 
@@ -155,15 +171,14 @@ https://github.com/S00NYI/BITS_Specificity
 
 If you use RBPSpecificity in your research, please cite:
 
-> Yi S, Singh SS, Ye X, Krishna R, Kothwela V, Jankowsky E, Luna JM. (2025). 
-> *Inherent Specificity and Mutational Sensitivity as Quantitative Metrics for RBP Binding.* 
-> bioRxiv. https://www.biorxiv.org/content/10.1101/2025.03.28.646018v4
+> Yi, S., Singh, S.S., Ye, X. et al. Inherent specificity and variation sensitivity as quantitative metrics for RNA binding proteins. Genome Biol (2026). https://doi.org/10.1186/s13059-026-04352-z
+
+\* The results in this manuscript were made with RBPSpecificity 0.99.0. Later versions renamed the main functions (now `returnSpecificity()` and `returnSensitivity()`), but give the same results.
 
 ## AI Usage Disclosure
 
-This package's Bioconductor review remediation, API refactoring, and test suite expansion were developed in collaboration with Google Antigravity. For the original R implementation of RBP specificity analysis, see Figure_Scripts folder in the [BITS_Specificity repository](https://github.com/S00NYI/BITS_Specificity).
-
-
+This package's Bioconductor review remediation, API refactoring, and test suite expansion were developed in collaboration with Google Antigravity. The genome and chromosome filtering updates in version 1.1.1 were developed in collaboration with Claude Code.
+For the original R implementation of RBP specificity analysis, see Figure_Scripts folder in the [BITS_Specificity repository](https://github.com/S00NYI/BITS_Specificity).
 
 ## Further Reading
 

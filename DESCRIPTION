@@ -1,7 +1,7 @@
 Package: RBPSpecificity
 Type: Package
 Title: RBP Inherent Specificity and Variation Sensitivity Analysis Tool
-Version: 1.1.0
+Version: 1.1.1
 Description:
     Provides tools to analyze RNA Binding Protein (RBP) binding specificities
     from high-throughput sequencing data. Functions include calculating
@@ -14,7 +14,7 @@ Encoding: UTF-8
 biocViews: Software, MotifAnnotation, Sequencing, Coverage, GenomeAnnotation, Visualization, GeneRegulation, KEGG
 BugReports: https://github.com/S00NYI/RBPSpecificity/issues
 URL:
-    https://www.biorxiv.org/content/10.1101/2025.03.28.646018v2,
+    https://doi.org/10.1186/s13059-026-04352-z,
     https://github.com/S00NYI/RBPSpecificity,
     https://github.com/S00NYI/BITS_Specificity
 Authors@R: 
